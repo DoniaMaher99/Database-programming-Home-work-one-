@@ -110,7 +110,7 @@ WHERE c.customer_city = 'Harrison';
 */
 -------------------------------------------------------
 /* 
---Q3 ó Window Functions
+--Q3 ‚Äî Window Functions
 
 CREATE TABLE demand (
   day INT PRIMARY KEY,
@@ -139,18 +139,24 @@ INSERT INTO product_demand (product, day, qty) VALUES
 ('A',1,10),('A',2,6),('A',3,21),('A',4,9),('A',5,19),
 ('B',1,12),('B',2,18),('B',3,3),('B',4,6),('B',5,23);
 
--- «” Œœ«„ window function ·«” Œ—«Ã √”Ê√ ÌÊ„Ì‰ ·ﬂ· product
-WITH ranked AS (
-  SELECT
-    product,
-    day,
-    qty,
-    ROW_NUMBER() OVER (PARTITION BY product ORDER BY qty ASC) AS rn
-  FROM product_demand
-)
+-- SELECT
+    product, day, qty
+FROM (
+    SELECT
+        product,
+        day,
+        qty,
+        ROW_NUMBER() OVER (
+            PARTITION BY product
+            ORDER BY qty ASC
+        ) AS rn
+    FROM product_demand
+) t
+WHERE rn <= 2;
 SELECT product, day, qty, rn
 FROM ranked
 WHERE rn <= 2
 ORDER BY product, rn;
+
 
 */
